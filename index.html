@@ -12,7 +12,10 @@
 <meta property="og:url" content="https://denials.empwrdpatientfoundation.org/">
 <meta property="og:site_name" content="The EMPWRD Patient Foundation">
 <meta name="theme-color" content="#1E1A1D">
-<link rel="icon" type="image/svg+xml" href="assets/empwrd-mark-light.svg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon-180.png">
 <style>
 /* EMPWRD Speak Up brand. Fonts are self-hosted. */
 @font-face{font-family:"Lexend";src:url("fonts/Lexend.ttf") format("truetype");font-weight:100 900;font-display:swap}
@@ -37,13 +40,17 @@ header :focus-visible,.hero :focus-visible,footer :focus-visible,.sponsor :focus
 h1,h2,h3{font-family:var(--head);font-weight:600}
 em{font-style:normal}
 
-/* Header: EMPWRD mark, a thin rule, then the program name */
+/* Header lockup. Clear space on every side equals the wordmark cap height. */
 header{background:var(--ink);position:sticky;top:0;z-index:50}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
-.brand{display:flex;align-items:center;gap:16px;text-decoration:none}
-.brand img{height:30px;width:auto;display:block}
-.brand .rule{width:1px;height:30px;background:var(--stone-400)}
-.brand .prog{font-family:var(--head);font-weight:600;font-size:20px;color:var(--paper);white-space:nowrap}
+.brand{display:block;flex:0 1 auto;width:min(340px,100%);max-width:100%;min-width:0;text-decoration:none;line-height:0}
+.brand .lockup{display:none;box-sizing:border-box;width:100%}
+.brand .lockup img{display:block;width:100%;height:auto}
+.brand .lockup-plain{display:block;padding:7.09%}
+@media (min-width:360px){
+  .brand .lockup-plain{display:none}
+  .brand .lockup-by{display:block;padding:6.77%}
+}
 .navlinks{display:flex;gap:6px 24px;flex-wrap:wrap}
 .navlinks a{font-weight:700;font-size:16px;color:var(--paper);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
 .navlinks a:hover{color:var(--magenta-glow);border-bottom-color:var(--magenta-glow)}
@@ -156,10 +163,6 @@ footer .fine{margin-top:12px;font-size:16px;color:var(--stone-200)}
   .heroicon{width:104px;max-width:42%}
   .titlerow{gap:16px}
   .nav{min-width:0}
-  .brand{min-width:0;max-width:100%;min-height:44px}
-  .brand img{height:24px;max-width:42vw}
-  .brand .rule{height:24px}
-  .brand .prog{font-size:16px;white-space:normal;line-height:1.2;min-width:0}
   .navlinks{gap:4px 16px}
   .navlinks a{display:inline-flex;align-items:center;min-height:44px;padding:10px 0}
   .charttitle{font-size:26px}
@@ -221,7 +224,7 @@ footer .fine{margin-top:12px;font-size:16px;color:var(--stone-200)}
 
 <header>
   <div class="wrap nav">
-    <a class="brand" href="https://empwrdpatientfoundation.org"><img src="assets/empwrd-horizontal-dark.svg" alt="EMPWRD Patient Foundation"><span class="rule" aria-hidden="true"></span><span class="prog">The Denial Files</span></a>
+    <a class="brand" href="https://empwrdpatientfoundation.org"><span class="lockup lockup-by"><img src="assets/patient-denial-files-horizontal-by-empwrd-dark.svg" alt="Patient Denial Files by EMPWRD"></span><span class="lockup lockup-plain"><img src="assets/patient-denial-files-horizontal-dark.svg" alt="Patient Denial Files"></span></a>
     <nav class="navlinks">
       <a href="https://empwrdpatientfoundation.org">← Foundation Home</a>
       <a href="https://advocatebridge.org">AdvocateBridge</a>
