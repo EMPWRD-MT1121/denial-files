@@ -1,0 +1,16 @@
+{
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "denials.archo.io" }],
+      "destination": "https://denials.empwrdpatientfoundation.org/$1",
+      "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "denial-files.vercel.app" }],
+      "destination": "https://denials.empwrdpatientfoundation.org/$1",
+      "permanent": true
+    }
+  ]
+}

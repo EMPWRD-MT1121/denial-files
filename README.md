@@ -12,6 +12,8 @@ Corrections: info@empwrdpatientfoundation.org
 
 - `index.html`: the public page.
 - `logo-a-gold.png`: the Archō Advocacy sponsor tile.
+- `fonts/`: self-hosted Lexend, Atkinson Hyperlegible Next and Atkinson Hyperlegible Mono, with their SIL Open Font License files.
+- `assets/`: the EMPWRD logo (dark, for the Ink header) and the EMPWRD mark (favicon).
 
 The page loads its data from `data.js`, which is published with the live site.
 
