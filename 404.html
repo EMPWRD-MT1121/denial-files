@@ -36,13 +36,11 @@ h1{font-family:var(--head);font-weight:600}
 
 header{background:var(--ink);position:sticky;top:0;z-index:50}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
-.brand{display:block;flex:0 1 auto;width:min(340px,100%);max-width:100%;min-width:0;text-decoration:none;line-height:0}
-.brand .lockup{display:none;box-sizing:border-box;width:100%}
-.brand .lockup img{display:block;width:100%;height:auto}
-.brand .lockup-plain{display:block;padding:7.09%}
-@media (min-width:360px){
-  .brand .lockup-plain{display:none}
-  .brand .lockup-by{display:block;padding:6.77%}
+.brand{display:block;flex:0 1 auto;width:271.48px;max-width:100%;min-width:0;box-sizing:border-box;padding:7.09%;text-decoration:none;line-height:0}
+.brand picture{display:block}
+.brand img{display:block;width:100%;height:auto}
+@media (min-width:480px){
+  .brand{width:358.56px;padding:6.77%}
 }
 .navlinks{display:flex;gap:6px 24px;flex-wrap:wrap}
 .navlinks a{font-weight:700;font-size:16px;color:var(--paper);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
@@ -72,7 +70,7 @@ footer .fine{margin-top:12px;font-size:16px;color:var(--stone-200)}
 
 <header>
   <div class="wrap nav">
-    <a class="brand" href="https://empwrdpatientfoundation.org"><span class="lockup lockup-by"><img src="assets/patient-denial-files-horizontal-by-empwrd-dark.svg" alt="Patient Denial Files by EMPWRD"></span><span class="lockup lockup-plain"><img src="assets/patient-denial-files-horizontal-dark.svg" alt="Patient Denial Files"></span></a>
+    <a class="brand" href="https://empwrdpatientfoundation.org"><picture><source media="(min-width: 480px)" srcset="assets/patient-denial-files-horizontal-by-empwrd-dark.svg"><img src="assets/patient-denial-files-horizontal-dark.svg" alt="Patient Denial Files" width="848" height="232"></picture></a>
     <nav class="navlinks">
       <a href="https://empwrdpatientfoundation.org">← Foundation Home</a>
       <a href="https://advocatebridge.org">AdvocateBridge</a>
@@ -98,6 +96,17 @@ footer .fine{margin-top:12px;font-size:16px;color:var(--stone-200)}
     <div class="fine">Last updated October 18, 2026. This resource exists for informational and advocacy purposes and offers no legal or medical advice. Corrections: <a href="mailto:info@empwrdpatientfoundation.org">info@empwrdpatientfoundation.org</a></div>
   </div>
 </footer>
+<script>
+(function(){
+  const img=document.querySelector(".brand img");
+  if(!img) return;
+  const wide=window.matchMedia("(min-width: 480px)");
+  const set=()=>{ img.alt = wide.matches ? "Patient Denial Files by EMPWRD" : "Patient Denial Files"; };
+  if(wide.addEventListener) wide.addEventListener("change", set);
+  else wide.addListener(set);
+  set();
+})();
+</script>
 
 </body>
 </html>
