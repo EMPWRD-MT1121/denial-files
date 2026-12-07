@@ -57,6 +57,7 @@ footer{background:var(--ink);color:var(--stone-200);padding:36px 0;font-size:16p
 footer a{color:var(--magenta-glow);text-decoration:underline;text-underline-offset:3px}
 footer a:hover{color:var(--paper)}
 footer .fine{margin-top:12px;font-size:16px;color:var(--stone-200)}
+.updated{font-family:var(--mono)}
 
 @media(max-width:640px){
   header{position:static}
@@ -96,9 +97,18 @@ footer .fine{margin-top:12px;font-size:16px;color:var(--stone-200)}
 <footer>
   <div class="wrap">
     <div>Data compiled from public reporting by <a href="https://empwrdpatientfoundation.org">The EMPWRD Patient Foundation</a>, a South Carolina nonprofit. Sponsored by <a href="https://archo.io">Archō Advocacy</a>. Every entry links to its original source. &copy; 2026 The EMPWRD Patient Foundation</div>
-    <div class="fine">Last updated October 18, 2026. This resource exists for informational and advocacy purposes and offers no legal or medical advice. Corrections: <a href="mailto:info@empwrdpatientfoundation.org">info@empwrdpatientfoundation.org</a></div>
+    <div class="fine"><span class="updated" id="updated"></span>This resource exists for informational and advocacy purposes and offers no legal or medical advice. Corrections: <a href="mailto:info@empwrdpatientfoundation.org">info@empwrdpatientfoundation.org</a></div>
   </div>
 </footer>
+<script src="data.js"></script>
+<script>
+(function(){
+  let newest=0;
+  if(typeof DATA!=="undefined") DATA.forEach(r=>{ const y=Math.round(Number(r.Year)||0); if(y>newest) newest=y; });
+  const el=document.getElementById("updated");
+  if(el && newest) el.textContent="Last updated "+newest+". ";
+})();
+</script>
 <script>
 (function(){
   const img=document.querySelector(".brand img");
