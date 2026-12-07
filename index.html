@@ -38,6 +38,8 @@ a{color:var(--magenta-deep);text-decoration:underline;text-underline-offset:3px}
 a:hover{color:var(--ink)}
 :focus-visible{outline:3px solid var(--magenta);outline-offset:3px}
 header :focus-visible,.hero :focus-visible,footer :focus-visible,.sponsor :focus-visible{outline-color:var(--magenta-glow)}
+.skip{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.skip:focus{position:fixed;top:12px;left:12px;z-index:60;width:auto;height:auto;margin:0;overflow:visible;clip:auto;clip-path:none;white-space:normal;background:var(--ink);color:var(--paper);font-weight:700;font-size:16px;text-decoration:none;padding:12px 16px;border-radius:12px;outline:3px solid var(--magenta-glow);outline-offset:3px}
 .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
 h1,h2,h3{font-family:var(--head);font-weight:600}
 em{font-style:normal}
@@ -225,6 +227,7 @@ footer .fine{margin-top:12px;font-size:16px;color:var(--stone-200)}
 </head>
 <body>
 
+<a class="skip" href="#main">Skip to main content</a>
 <header>
   <div class="wrap nav">
     <a class="brand" href="https://empwrdpatientfoundation.org"><picture><source media="(min-width: 480px)" srcset="assets/patient-denial-files-horizontal-by-empwrd-dark.svg"><img src="assets/patient-denial-files-horizontal-dark.svg" alt="Patient Denial Files" width="848" height="232"></picture></a>
@@ -237,6 +240,7 @@ footer .fine{margin-top:12px;font-size:16px;color:var(--stone-200)}
   </div>
 </header>
 
+<main id="main">
 <section class="hero">
   <div class="wrap">
     <div class="kicker">The EMPWRD Patient Foundation &middot; Documented Public Record</div>
@@ -326,12 +330,12 @@ footer .fine{margin-top:12px;font-size:16px;color:var(--stone-200)}
   </div>
 </section>
 
-<main class="wrap cards">
+<div class="wrap cards">
   <div class="resultline" id="resultline"></div>
   <div id="list"></div>
   <div class="empty" id="empty">No cases match those filters. Clear a filter and try again.</div>
   <div class="loadmorewrap"><button class="loadmore" id="loadMore" type="button" style="display:none">Load more</button></div>
-</main>
+</div>
 
 <section class="method">
   <div class="wrap">
@@ -379,6 +383,7 @@ footer .fine{margin-top:12px;font-size:16px;color:var(--stone-200)}
     </div>
   </div>
 </section>
+</main>
 
 <footer>
   <div class="wrap">
