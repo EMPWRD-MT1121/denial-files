@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>We can't find that page | The Denial Files</title>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta name="theme-color" content="#1E1A1D" />
+<style>
+/* EMPWRD Speak Up brand. Fonts are self-hosted. */
+@font-face{font-family:"Lexend";src:url("fonts/Lexend.ttf") format("truetype");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url("fonts/AtkinsonHyperlegibleNext.ttf") format("truetype");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible Mono";src:url("fonts/AtkinsonHyperlegibleMono.ttf") format("truetype");font-weight:200 800;font-display:swap}
+:root{
+  --magenta:#C81477; --magenta-deep:#A30F5E; --magenta-glow:#FF7AB8; --tint:#FDE9F3;
+  --ink:#1E1A1D; --stone-700:#5E545A; --stone-400:#8C8188; --stone-200:#CFC4CA; --stone-50:#F6F2F4;
+  --paper:#FFFFFF; --sky:#7DB4FF;
+  --head:'Lexend',system-ui,sans-serif;
+  --body:'Atkinson Hyperlegible Next',system-ui,sans-serif;
+  --mono:'Atkinson Hyperlegible Mono',ui-monospace,monospace;
+  --radius:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:flex;flex-direction:column;font-family:var(--body);color:var(--ink);background:var(--stone-50);font-size:18px;line-height:1.45}
+a{color:var(--magenta-deep);text-decoration:underline;text-underline-offset:3px}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--magenta);outline-offset:3px}
+header :focus-visible,footer :focus-visible{outline-color:var(--magenta-glow)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+h1{font-family:var(--head);font-weight:600}
+
+header{background:var(--ink);position:sticky;top:0;z-index:50}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.brand{display:block;flex:0 1 auto;width:min(340px,100%);max-width:100%;min-width:0;text-decoration:none;line-height:0}
+.brand .lockup{display:none;box-sizing:border-box;width:100%}
+.brand .lockup img{display:block;width:100%;height:auto}
+.brand .lockup-plain{display:block;padding:7.09%}
+@media (min-width:360px){
+  .brand .lockup-plain{display:none}
+  .brand .lockup-by{display:block;padding:6.77%}
+}
+.navlinks{display:flex;gap:6px 24px;flex-wrap:wrap}
+.navlinks a{font-weight:700;font-size:16px;color:var(--paper);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+.navlinks a:hover{color:var(--magenta-glow);border-bottom-color:var(--magenta-glow)}
+
+.miss{flex:1;padding:72px 0 56px}
+.miss h1{font-size:50px;line-height:1.1;max-width:760px}
+.miss p{max-width:760px;margin-top:20px;font-size:20px}
+.miss a{font-weight:700}
+
+footer{background:var(--ink);color:var(--stone-200);padding:36px 0;font-size:16px}
+footer a{color:var(--magenta-glow);text-decoration:underline;text-underline-offset:3px}
+footer a:hover{color:var(--paper)}
+footer .fine{margin-top:12px;font-size:16px;color:var(--stone-200)}
+
+@media(max-width:640px){
+  header{position:static}
+  .miss h1{font-size:36px}
+  .nav{min-width:0}
+  .navlinks{gap:4px 16px}
+  .navlinks a{display:inline-flex;align-items:center;min-height:44px;padding:10px 0}
+  footer a{display:inline-block;padding:12px 2px;line-height:20px;min-height:44px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="https://empwrdpatientfoundation.org"><span class="lockup lockup-by"><img src="assets/patient-denial-files-horizontal-by-empwrd-dark.svg" alt="Patient Denial Files by EMPWRD"></span><span class="lockup lockup-plain"><img src="assets/patient-denial-files-horizontal-dark.svg" alt="Patient Denial Files"></span></a>
+    <nav class="navlinks">
+      <a href="https://empwrdpatientfoundation.org">← Foundation Home</a>
+      <a href="https://advocatebridge.org">AdvocateBridge</a>
+      <a href="https://tracker.empwrdpatientfoundation.org">Legislation Tracker</a>
+      <a href="mailto:info@empwrdpatientfoundation.org">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="miss" id="main">
+  <div class="wrap">
+    <h1>We can't find that page</h1>
+    <p>That link does not open a page on this site.</p>
+    <p><a href="/">Go to the home page</a></p>
+    <p><a href="https://advocatebridge.org">Visit AdvocateBridge by EMPWRD</a></p>
+    <p><a href="mailto:info@empwrdpatientfoundation.org">Email info@empwrdpatientfoundation.org</a></p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>Data compiled from public reporting by <a href="https://empwrdpatientfoundation.org">The EMPWRD Patient Foundation</a>, a South Carolina nonprofit. Sponsored by <a href="https://archo.io">Archō Advocacy</a>. Every entry links to its original source. &copy; 2026 The EMPWRD Patient Foundation</div>
+    <div class="fine">Last updated October 18, 2026. This resource exists for informational and advocacy purposes and offers no legal or medical advice. Corrections: <a href="mailto:info@empwrdpatientfoundation.org">info@empwrdpatientfoundation.org</a></div>
+  </div>
+</footer>
+
+</body>
+</html>
