@@ -575,10 +575,44 @@ function render(){
   buildChart();
 }
 
+// Proper nouns and acronyms to keep when a title is shown in sentence case.
+const TITLE_PROPER = [
+  "Sutton-Schulman's","Johnathan Benz-Bushling","Lorena Alvarado Hill","Aurora McCausland",
+  "Dr. Lynn Ianni","Dr. Potter's","Medicare Advantage","UnitedHealthcare","Mount Sinai",
+  "BCBS Texas","BCBS-IL","Premera BCBS","Andrew Dilldine","Bryan Kopsick","Natalie Reichel",
+  "Pablo Langesfeld","Adriana Smith","Anna Hocum","Barbara Tuszynski","Cam Casaacci",
+  "Cambrie Sharp","Deron Wells","Eric Tennant","Jan Anderson","Joani Reisen","John Middleton",
+  "Karen Kuhn","Keaton Herzer","Kierra Campbell","Lisa Kays'","Mary Barnes","Nala White",
+  "Nathan Kirkland","Olivia Olson","Paxton Pope","Payton Herres","Serena Hostvet","Vivian Hukriede",
+  "Amanda Watson","Amina Tollin","Geneva Moore","Guy Shoemaker","Lee Mazurek","Mathew Evins",
+  "Nevaeh Crain","Ryan Matlock","Sayeh Peterson","Sheldon Ekirch","Stephanie Nixdorf",
+  "Valeria Calderon","Dan Hurley","Tracy Pike","Leslie Fisk","Ocean McIntyre",
+  "Nashville","Atlanta","Arizona","Idaho","Texas","Anthem","Cigna","Oscar","Molina","Aetna",
+  "Medicaid","Medicare","TriWest","Premera","Crohn's","Histotripsy","C-section",
+  "EMTALA","FDA","ADHD","ACA","PGA","ACT","UHC","BCBS","IVIG","HIPEC","OHI","ENT","Army","ER","MS","NC","GA"
+];
+function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");}
+function sentenceCase(part){
+  let s=String(part||"").toLowerCase();
+  s=s.replace(/\$(\d[\d,.]*)k\b/g,(_,n)=>"$"+n+"K");
+  s=s.replace(/^[a-z]/,c=>c.toUpperCase());
+  const terms=TITLE_PROPER.slice().sort((a,b)=>b.length-a.length);
+  terms.forEach(term=>{
+    s=s.replace(new RegExp("(?<![A-Za-z0-9])"+escRe(term)+"(?![A-Za-z0-9])","gi"), term);
+  });
+  return s;
+}
+function caseTitle(story){
+  const raw=String(story||"");
+  const cut=raw.indexOf(" - ");
+  if(cut<0) return sentenceCase(raw);
+  return sentenceCase(raw.slice(0,cut))+": "+sentenceCase(raw.slice(cut+3));
+}
+
 function card(r){
   const yr=r.Year?Math.round(r.Year):"";
   return '<article class="card">'
-    +'<h3>'+esc(r.Story)+'</h3>'
+    +'<h3>'+esc(caseTitle(r.Story))+'</h3>'
     +'<div class="meta">'
     +(r["Patient Name"]?'<span><b>'+esc(r["Patient Name"])+'</b></span>':'')
     +(r.State?'<span>'+esc(r.State)+'</span>':'')
