@@ -288,10 +288,10 @@ footer .fine{margin-top:12px;font-size:16px;color:var(--stone-200)}
         <div class="kicker">The Pattern</div>
         <h2 class="charttitle" id="chartTitle">Why patients are <em>denied</em></h2>
       </div>
-      <div class="dimtoggle" id="dimToggle" role="tablist" aria-label="Chart dimension">
-        <button class="dimbtn active" data-dim="cat" type="button">Why</button>
-        <button class="dimbtn" data-dim="insurer" type="button">Insurer</button>
-        <button class="dimbtn" data-dim="state" type="button">State</button>
+      <div class="dimtoggle" id="dimToggle" role="group" aria-label="Chart dimension">
+        <button class="dimbtn active" data-dim="cat" type="button" aria-pressed="true">Why</button>
+        <button class="dimbtn" data-dim="insurer" type="button" aria-pressed="false">Insurer</button>
+        <button class="dimbtn" data-dim="state" type="button" aria-pressed="false">State</button>
       </div>
     </div>
     <div class="chart" id="chart"></div>
@@ -507,7 +507,11 @@ function init(){
   $("#dimToggle").addEventListener("click",e=>{
     const b=e.target.closest(".dimbtn"); if(!b) return;
     chartDim=b.dataset.dim;
-    $("#dimToggle").querySelectorAll(".dimbtn").forEach(x=>x.classList.toggle("active",x===b));
+    $("#dimToggle").querySelectorAll(".dimbtn").forEach(x=>{
+      const on=x===b;
+      x.classList.toggle("active",on);
+      x.setAttribute("aria-pressed", on?"true":"false");
+    });
     buildChart();
   });
   // Chart bar click filters the cases below
